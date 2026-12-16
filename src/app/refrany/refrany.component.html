@@ -1,0 +1,46 @@
+<div class="container-sm refrany">
+  <ng-container [ngSwitch]="step">
+
+    <div *ngSwitchCase="'notfound'" class="card">
+      <h1>QR no reconegut</h1>
+      <p>Aquest codi no correspon a cap refrany del repte.</p>
+      <a routerLink="/" class="btn btn-secondary">Tornar a l'inici</a>
+    </div>
+
+    <div *ngSwitchCase="'quiz'" class="card">
+      <p class="muted">Refrany {{ proverb?.id }} de {{ total }}</p>
+      <h1>Completa el refrany</h1>
+      <p class="sentence">{{ proverb?.start }} <span class="blank">…</span></p>
+      <div class="options">
+        <button *ngFor="let o of options" class="btn option"
+                [class.wrong]="o === wrongTry" (click)="choose(o)">
+          {{ o }}
+        </button>
+      </div>
+      <p *ngIf="wrongTry" class="feedback">Ups, aquest no és el final! Torna-ho a provar.</p>
+    </div>
+
+    <div *ngSwitchCase="'vote'" class="card">
+      <h1>Molt bé! 🎉</h1>
+      <p class="sentence solved">{{ proverb ? fullProverb(proverb) : '' }}</p>
+      <h2>Quin refrany t'agrada més?</h2>
+      <p class="muted">Vota el teu preferit per al rànquing de refranys de Nadal.</p>
+      <div class="options">
+        <button *ngFor="let c of ballot" class="btn option" (click)="vote(c)">
+          {{ fullProverb(c) }}
+        </button>
+      </div>
+    </div>
+
+    <div *ngSwitchCase="'done'" class="card">
+      <h1>Gràcies pel teu vot! 🗳️</h1>
+      <p class="sentence solved">{{ proverb ? fullProverb(proverb) : '' }}</p>
+      <p>Refranys completats: <strong>{{ solvedCount }} / {{ total }}</strong></p>
+      <p *ngIf="solvedCount < total" class="muted">Busca la resta de codis QR pels comerços d'Artesa!</p>
+      <p *ngIf="solvedCount === total">Has completat tots els refranys! 🏆</p>
+      <a routerLink="/ranking" class="btn btn-primary">Veure el rànquing</a>
+      <a routerLink="/" class="btn btn-secondary">Inici</a>
+    </div>
+
+  </ng-container>
+</div>

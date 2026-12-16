@@ -1,0 +1,6 @@
+.ranking { padding: var(--spacing-lg); text-align: center; }
+.card { background: rgba(255,255,255,.9); border-radius: var(--border-radius-lg); padding: var(--spacing-xl); box-shadow: var(--box-shadow-md); }
+.list { text-align: left; padding-left: 1.5rem; }
+.list li { margin: var(--spacing-sm) 0; }
+.list li strong { float: right; margin-left: var(--spacing-md); }
+.muted { color: var(--light-text); }

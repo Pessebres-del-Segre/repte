@@ -1,28 +1,21 @@
 import { Component } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { MatDialogModule } from '@angular/material/dialog';
-import { LoginDialogComponent } from '../account/login-dialog/login-dialog.component';
-import {TutorialComponent} from '../tutorial/tutorial.component';
+import { RouterLink } from '@angular/router';
+import { TutorialComponent } from '../tutorial/tutorial.component';
+import { PROVERBS } from '../data/proverbs';
+import { ProverbProgressService } from '../services/proverb-progress.service';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [MatDialogModule, TutorialComponent],
+  imports: [RouterLink, TutorialComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
 export class HomeComponent {
-  constructor(private dialog: MatDialog) { }
+  readonly total = PROVERBS.length;
+  readonly solved: number;
 
-  openLoginDialog(): void {
-    const dialogRef = this.dialog.open(LoginDialogComponent, {
-      width: '500px',
-      data: { returnUrl: '/dashboard', mustLink: true }
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed', result);
-      // Handle login/signup result here
-    });
+  constructor(progress: ProverbProgressService) {
+    this.solved = progress.getSolved().length;
   }
 }

@@ -1,14 +1,14 @@
 <div class="home-container">
   <div class="header">
-    <h1>El Repte del Pessebre d'Artesa!</h1>
-    <button class="access-button" (click)="openLoginDialog()">Accedir</button>
+    <h1>El Repte dels Refranys de Nadal!</h1>
+    <a class="access-button" routerLink="/ranking">Veure el rànquing</a>
   </div>
 <div class="content">
   <div class="description">
-    <p><strong>El pessebre d'Artesa de Segre s'ha perdut!</strong></p>
-    <p>Participa en el repte del pessebre d'Artesa! Diverses peces del pessebre s'han escampat per les botigues del poble. Troba-les, escaneja els codis QR i descobreix les pistes que t'ajudaran a resoldre el misteri.</p>
-    <p>Seràs capaç de trobar qui ha amagat el pessebre?</p>
-    <p>A mesura que trobis certs codis, desbloquejaran fragments de la història del "caganer" perdut... fins que descobreixis qui ha amagat el pessebre!</p>
+    <p><strong>Quants refranys de Nadal coneixes?</strong></p>
+    <p>Busca els codis QR pels comerços d'Artesa. Cada QR et mostrarà l'inici d'un refrany: completa'l i, després, vota quin és el teu refrany preferit.</p>
+    <p>Entre tots farem el rànquing dels refranys de Nadal més votats!</p>
+    <p class="progress">Refranys completats: <strong>{{ solved }} / {{ total }}</strong></p>
   </div>
   <img src="caganer.png" alt="Caganer" class="main-image">
 

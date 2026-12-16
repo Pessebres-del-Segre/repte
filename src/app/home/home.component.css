@@ -109,3 +109,5 @@ h1 {
     text-align: justify;
   }
 }
+a.access-button { display: inline-block; text-decoration: none; }
+.progress { margin-top: 20px; font-size: 1.2rem; }

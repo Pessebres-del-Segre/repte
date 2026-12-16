@@ -1,0 +1,25 @@
+<div class="container-sm ranking">
+  <div class="card">
+    <h1>Rànquing de refranys 🏆</h1>
+
+    <p *ngIf="loading" class="muted">Carregant…</p>
+
+    <ol *ngIf="global" class="list">
+      <li *ngFor="let r of global"><span>{{ r.text }}</span> <strong>{{ r.votes }}</strong></li>
+    </ol>
+    <p *ngIf="!loading && global && !global.length" class="muted">Encara no hi ha cap vot.</p>
+
+    <p *ngIf="!loading && !global" class="muted">
+      El rànquing global estarà disponible aviat. Mentrestant, aquí tens els teus vots.
+    </p>
+
+    <ng-container *ngIf="!global">
+      <ol *ngIf="myVotes.length" class="list">
+        <li *ngFor="let r of myVotes"><span>{{ r.text }}</span> <strong>{{ r.votes }}</strong></li>
+      </ol>
+      <p *ngIf="!loading && !myVotes.length" class="muted">Encara no has votat cap refrany.</p>
+    </ng-container>
+
+    <a routerLink="/" class="btn btn-secondary">Inici</a>
+  </div>
+</div>

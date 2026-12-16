@@ -18,25 +18,25 @@ interface TutorialStep {
 export class TutorialComponent {
   steps: TutorialStep[] = [
     {
-      title: 'Passeja i compra per les botigues d’Artesa',
+      title: 'Passeja pels comerços d’Artesa',
       description:
-        'Gaudeix dels carrers i entra als comerços participants. Cada botiga pot amagar un fragment del Pessebre Perdut!',
+        'Gaudeix dels carrers i busca els codis QR als aparadors dels comerços participants.',
       image: 'BotigaQuadrat.png',
       alt: 'Il·lustració d’una botiga d’Artesa',
     },
     {
-      title: 'Troba els diorames i escaneja el QR',
+      title: 'Escaneja el QR i completa el refrany',
       description:
-        'Busca pels aparadors els diorames del Pessebre Perdut. Quan en trobis un, acosta’t i escaneja el codi QR amb el teu mòbil.',
-      image: 'DioramaQuadrat.png',
-      alt: 'Diorama del Pessebre dins un pot',
+        'Cada QR et mostra l’inici d’un refrany català de Nadal. Tria el final correcte per completar-lo!',
+      image: 'Llibre.png',
+      alt: 'Llibre de refranys',
     },
     {
-      title: 'Desbloqueja els fragments del conte!',
+      title: 'Vota el teu refrany preferit',
       description:
-        'Cada QR et desbloqueja un nou fragment del conte del Pessebre Perdut dins l’app. Completa tots els diorames per descobrir la història sencera.',
-      image: 'Llibre.png',
-      alt: 'Fragment del Pessebre Perdut',
+        'Un cop completat, tria quin dels 4 refranys t’agrada més. Els més votats entre tothom pujaran al rànquing!',
+      image: 'DioramaQuadrat.png',
+      alt: 'Diorama del pessebre',
     },
   ];
 }

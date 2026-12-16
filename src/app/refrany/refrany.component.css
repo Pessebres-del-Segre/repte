@@ -1,0 +1,11 @@
+.refrany { padding: var(--spacing-lg); text-align: center; }
+.card { background: rgba(255,255,255,.9); border-radius: var(--border-radius-lg); padding: var(--spacing-xl); box-shadow: var(--box-shadow-md); }
+.muted { color: var(--light-text); font-size: .9rem; }
+.sentence { font-size: 1.5rem; font-weight: 500; margin: var(--spacing-lg) 0; }
+.sentence.solved { color: #8b4513; }
+.blank { border-bottom: 2px dashed var(--lighter-text); padding: 0 var(--spacing-lg); }
+.options { display: flex; flex-direction: column; gap: var(--spacing-sm); margin: var(--spacing-lg) 0; }
+.option { padding: var(--spacing-md); font-size: 1.1rem; }
+.option.wrong { background: var(--danger-color); color: #fff; }
+.feedback { color: var(--danger-color); }
+.btn { margin: var(--spacing-xs); }
