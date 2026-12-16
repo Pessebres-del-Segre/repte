@@ -1,0 +1,74 @@
+<main>
+  <header>
+    <span>✦ &nbsp; ARTESA DE SEGRE</span>
+    <strong>{{hits}} / {{games}} encerts</strong>
+  </header>
+  <h1>Refranys de Nadal</h1>
+  <nav aria-label="Menú principal">
+    <button [class.on]="page==='game'" (click)="page='game'">Juga</button>
+    <button [class.on]="page==='top'" (click)="top()">Top 5</button>
+    <button [class.on]="page==='create'" (click)="page='create'">Crea</button>
+    <button [class.on]="page==='shops'" (click)="page='shops'; loadShops()">Botigues</button>
+  </nav>
+
+  <section>
+    @if (page === 'game') {
+      @if (shopName) { <small>{{shopName}}</small> }
+      @if (!answer) {
+        <small>01 / 02 · Completa el refrany</small>
+        <h2>{{question[0]}}…</h2>
+        @for (ending of endings; track ending; let i = $index) {
+          <button class="option" (click)="play(ending)"><b>{{'ABC'[i]}}</b>{{ending}}</button>
+        }
+      } @else if (!voted) {
+        <p role="status">{{answer === question[1] ? 'Molt bé!' : 'La resposta era «' + question[1] + '».'}}</p>
+        <small>02 / 02 · Vota una frase</small>
+        <h2>Quina t’agrada més?</h2>
+        @for (choice of ballot?.choices; track choice.id) {
+          <button class="option" [disabled]="busy" (click)="vote(choice.id)"><b>♡</b>{{choice.text}}</button>
+        }
+        @if (busy) { <p role="status">Un moment…</p> }
+        @if (error) {
+          <p role="alert">{{error}}</p>
+          @if (!ballot && !expired) { <button (click)="vote()">Torna-ho a provar</button> }
+        }
+      } @else {
+        <small>Vot registrat</small>
+        <h2>Gràcies per jugar!</h2>
+        <p>«{{voted}}»</p>
+        <button class="primary" (click)="top()">Veure el top 5</button>
+        <p>Escaneja el QR d’una botiga per tornar a jugar.</p>
+      }
+    } @else if (page === 'shops') {
+      <small>Comerç local · {{directory?.year}}</small>
+      <h2>Botigues participants</h2>
+      @if (shopsError) { <p>No hem pogut carregar les botigues.</p> }
+      @else if (directory) {
+        @for (shop of directory.shops; track shop.id) {
+          <article><strong>{{shop.nom}}</strong><br>{{shop.adreca}}</article>
+        } @empty { <p>Aviat anunciarem les botigues d’enguany.</p> }
+      } @else { <p>Carregant…</p> }
+    } @else if (page === 'top') {
+      <small>Rànquing global</small>
+      <h2>Les 5 més votades</h2>
+      @for (row of ranking; track row.text; let i = $index) {
+        <article class="row"><b>{{i+1}}</b><span>{{row.text}}</span><strong>{{row.votes}} ♡</strong></article>
+      }
+      @if (topError) { <button (click)="top()">No s’ha pogut carregar. Reintenta-ho</button> }
+      @else if (!ranking) { <p>Carregant…</p> }
+    } @else {
+      <small>Participa en el rànquing</small>
+      <h2>Inventa una endevinalla</h2>
+      <form (ngSubmit)="submit()">
+        <label>Escriu una dita o endevinalla nadalenca en català
+          <textarea rows="4" name="draft" required maxlength="160" [(ngModel)]="draft" [disabled]="sending" (input)="message=''"></textarea>
+        </label>
+        {{draft.length}} / 160 · Mínim 10 caràcters
+        <p>No hi posis dades personals. Enviarem la frase a OpenAI per revisar-la i, si s’aprova, serà pública.</p>
+        <button class="primary" [disabled]="sending || draft.trim().length < 10">{{sending ? 'Revisant…' : 'Envia a revisió'}}</button>
+      </form>
+      <p role="status">{{message}}</p>
+    }
+  </section>
+  <footer>{{localError ? 'No es pot desar el progrés en aquest navegador.' : 'Els encerts es desen només en aquest dispositiu.'}}</footer>
+</main>

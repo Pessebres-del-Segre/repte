@@ -1,0 +1,31 @@
+:host {
+  display:block; min-height:100svh; color:#fff9e9;
+  background:radial-gradient(circle,#fff8 1px,transparent 1.6px) 0 0/79px 107px,
+    radial-gradient(circle,#fff6 1.4px,transparent 2px) 21px 16px/141px 137px,
+    linear-gradient(#102f34,#19534d);
+}
+main {max-width:570px;margin:auto;padding:clamp(20px,5vh,60px) 16px;text-align:center}
+header,nav,.row,.option {display:flex;align-items:center;justify-content:space-between}
+header {font-size:13px;font-weight:bold;letter-spacing:1px;color:#ffda8b}
+header strong {border:1px solid #fff6;padding:6px 12px;border-radius:22px;color:white}
+h1,h2 {font-family:Georgia,serif;line-height:1.12;text-wrap:balance}
+h1 {font-size:clamp(34px,8.5vw,58px);letter-spacing:-.04em;margin:28px 0}
+h2 {font-size:clamp(27px,6vw,36px);margin:18px 0 28px}
+nav {margin-bottom:20px;border-radius:30px;background:#082a2d;padding:5px}
+button {border:0;background:#e4ebe2;color:#123f39;font-weight:650;padding:11px 15px;border-radius:12px}
+nav button {flex:1;background:transparent;color:#fff;padding:11px 4px;border-radius:25px;font-size:15px}
+nav .on {background:#ffdb91;color:#153b39}
+section {padding:clamp(20px,5vw,38px);background:#fff9eb;color:#153b39;border-radius:24px;
+  box-shadow:0 10px 0 #092c2b,0 24px 48px #071e2344;overflow-wrap:anywhere}
+small {display:block;text-transform:uppercase;letter-spacing:1.8px;font-size:12px;font-weight:800;color:#a52e38}
+.option,.row {justify-content:start;gap:14px;text-align:left}
+.option {width:100%;margin-top:12px;background:white;border:1px solid #dcdacb;box-shadow:0 3px #e6decb;font-size:17px}
+.option:hover,.option:focus-visible {border-color:#ad303b;background:#fff2d6}
+b {display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#a52e38;color:white}
+article {text-align:left;padding:16px 0;border-top:1px solid #dcdacb}
+.row strong {margin-left:auto;white-space:nowrap;color:#a52e38}
+.primary {background:#a52e38;color:white;padding:14px 22px}
+form,label {display:block;text-align:left}
+input,textarea {display:block;width:100%;font:inherit;padding:12px;border:1px solid #899991;border-radius:10px;margin:6px 0 16px}
+a,footer {color:#eef8ed}
+footer {margin-top:32px;font-size:14px}
