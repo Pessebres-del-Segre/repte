@@ -52,6 +52,16 @@ export class NadalComponent implements OnDestroy {
   localError = false;
   ballot?: Ballot;
   voted = '';
+  skipped = false;
+
+  get finished() {
+    return !!this.answer && (!!this.voted || this.skipped);
+  }
+
+  skipVote() {
+    if (!this.answer || this.busy || this.voted) return;
+    this.skipped = true;
+  }
   busy = false;
   error = '';
   ranking?: Ranking;
@@ -87,6 +97,7 @@ export class NadalComponent implements OnDestroy {
 
   start() {
     this.round++;
+    this.skipped = false;
     this.expired = false;
     this.page = 'game';
     this.answer = this.error = this.voted = '';
@@ -105,19 +116,19 @@ export class NadalComponent implements OnDestroy {
     }
   }
 
-  play(ending: string) {
-    if (this.answer) return;
+  async play(ending: string) {
+    if (this.answer || !this.endings.includes(ending)) return;
     this.answer = ending;
     this.games++;
     if (ending === this.question[1]) this.hits++;
     try {
       localStorage.setItem('nadal.v1', JSON.stringify({ hits: this.hits, games: this.games }));
     } catch { this.localError = true; }
-    this.vote();
+    await this.vote();
   }
 
   async vote(id?: number) {
-    if (!this.answer || this.busy || this.voted) return;
+    if (!this.answer || this.busy || this.finished) return;
     const round = this.round;
     this.busy = true;
     this.error = '';
@@ -130,7 +141,6 @@ export class NadalComponent implements OnDestroy {
         if (!choice) return;
         await api('vote', { token: this.ballot?.token, id });
         if (round === this.round) this.voted = choice.text;
-        if (this.page === 'top') this.top();
       }
     } catch (status) {
       if (round !== this.round) return;
@@ -148,6 +158,7 @@ export class NadalComponent implements OnDestroy {
   }
 
   async top() {
+    if (!this.finished) return;
     this.page = 'top';
     const current = ++this.refresh;
     this.topError = false;
@@ -159,7 +170,7 @@ export class NadalComponent implements OnDestroy {
   }
 
   async submit() {
-    if (this.sending || this.draft.trim().length < 10) return;
+    if (!this.finished || this.sending || this.draft.trim().length < 10) return;
     this.sending = true;
     this.message = '';
     try {

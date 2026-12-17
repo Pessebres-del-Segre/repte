@@ -4,25 +4,27 @@
     <strong>{{hits}} / {{games}} encerts</strong>
   </header>
   <h1>Refranys de Nadal</h1>
-  <nav aria-label="Menú principal">
-    <button [class.on]="page==='game'" (click)="page='game'">Juga</button>
-    <button [class.on]="page==='top'" (click)="top()">Top 5</button>
-    <button [class.on]="page==='create'" (click)="page='create'">Crea</button>
-    <button [class.on]="page==='shops'" (click)="page='shops'; loadShops()">Botigues</button>
-  </nav>
+  @if (finished) {
+    <nav aria-label="Menú principal">
+      <button [class.on]="page==='game'" (click)="page='game'">Resum</button>
+      <button [class.on]="page==='create'" (click)="page='create'">Crea</button>
+      <button [class.on]="page==='top'" (click)="top()">Top 5</button>
+      <button [class.on]="page==='shops'" (click)="page='shops'; loadShops()">Botigues</button>
+    </nav>
+  }
 
   <section>
     @if (page === 'game') {
       @if (shopName) { <small>{{shopName}}</small> }
       @if (!answer) {
-        <small>01 / 02 · Completa el refrany</small>
+        <small>01 / 03 · Completa el refrany</small>
         <h2>{{question[0]}}…</h2>
         @for (ending of endings; track ending; let i = $index) {
           <button class="option" (click)="play(ending)"><b>{{'ABC'[i]}}</b>{{ending}}</button>
         }
-      } @else if (!voted) {
+      } @else if (!finished) {
         <p role="status">{{answer === question[1] ? 'Molt bé!' : 'La resposta era «' + question[1] + '».'}}</p>
-        <small>02 / 02 · Vota una frase</small>
+        <small>02 / 03 · Vota una frase</small>
         <h2>Quina t’agrada més?</h2>
         @for (choice of ballot?.choices; track choice.id) {
           <button class="option" [disabled]="busy" (click)="vote(choice.id)"><b>♡</b>{{choice.text}}</button>
@@ -32,11 +34,15 @@
           <p role="alert">{{error}}</p>
           @if (!ballot && !expired) { <button (click)="vote()">Torna-ho a provar</button> }
         }
+        @if (!busy) {
+          <p><button (click)="skipVote()">Continua sense votar</button></p>
+        }
       } @else {
-        <small>Vot registrat</small>
+        <small>03 / 03 · {{voted ? 'Vot registrat' : 'Ronda completada'}}</small>
         <h2>Gràcies per jugar!</h2>
-        <p>«{{voted}}»</p>
-        <button class="primary" (click)="top()">Veure el top 5</button>
+        @if (voted) { <p>«{{voted}}»</p> }
+        <p><button class="primary" (click)="page='create'">Crea la teva endevinalla</button></p>
+        <button (click)="top()">Veure el top 5</button>
         <p>Escaneja el QR d’una botiga per tornar a jugar.</p>
       }
     } @else if (page === 'shops') {

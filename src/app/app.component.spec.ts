@@ -20,6 +20,35 @@ describe('Refranys de Nadal', () => {
     expect(harness.routeNativeElement?.querySelectorAll('.option').length).toBe(3);
   });
 
+  for (const correct of [true, false]) {
+    it('demana una resposta i permet continuar ' + (correct ? 'amb encert' : 'amb error'), async () => {
+      spyOn(Storage.prototype, 'setItem');
+      const harness = await RouterTestingHarness.create();
+      const game = await harness.navigateByUrl('/juga/abc', NadalComponent);
+      const menu = () => harness.routeNativeElement?.querySelector('nav');
+      expect(menu()).toBeNull();
+      await game.top();
+      game.skipVote();
+      expect(game.page).toBe('game');
+      expect(game.finished).toBeFalse();
+      const choices = [1,2,3,4].map(id => ({id, text: 'Frase ' + id}));
+      (window.fetch as jasmine.Spy).and.callFake(async (url: string) =>
+        new Response(JSON.stringify(url.endsWith('/ballot') ? {choices, token: 'test'} : {})));
+      await game.play(game.question[correct ? 1 : 2]);
+      harness.detectChanges();
+      expect(menu()).toBeNull();
+      expect(harness.routeNativeElement?.querySelectorAll('.option').length).toBe(4);
+      if (correct) await game.vote(2);
+      else game.skipVote();
+      harness.detectChanges();
+      expect(menu()).toBeTruthy();
+      expect(game.voted).toBe(correct ? 'Frase 2' : '');
+      await harness.navigateByUrl('/juga/def', NadalComponent);
+      expect(menu()).toBeNull();
+      expect(game.answer).toBe('');
+    });
+  }
+
   it('demana una clau abans de mostrar el panell', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/admin', AdminComponent);
